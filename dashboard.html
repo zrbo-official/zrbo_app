@@ -1,0 +1,10 @@
+{% extends "admin/base_admin.html" %}
+{% block admin_content %}
+<h1>Dashboard</h1>
+<div class="grid-3">
+    <div class="stat-card"><h3>Orders</h3><div class="stat-number">{{ orders|length }}</div></div>
+    <div class="stat-card"><h3>Revenue</h3><div class="stat-number">Rs {{ "%.2f"|format(total_revenue) }}</div></div>
+    <div class="stat-card"><h3>Products</h3><div class="stat-number">{{ products_count }}</div></div>
+</div>
+<div class="card"><h3>Recent Orders</h3><table class="table"><thead><tr><th>ID</th><th>Customer</th><th>Total</th><th>Payment</th><th>Action</th></tr></thead><tbody>{% for o in orders[:10] %}<tr><td>#{{ o.id }}</td><td>{{ o.customer.name }}</td><td>Rs {{ o.total }}</td><td>{{ o.payment_status }}</td><td><a href="{{ url_for('admin_order_detail', order_id=o.id) }}" class="btn btn-sm">View</a></td></tr>{% else %}<tr><td colspan="5">No orders</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

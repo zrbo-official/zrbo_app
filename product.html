@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 48px;">
+    <div>{% if product.photos and product.photos[0] %}<img src="{{ product.photos[0] }}" style="width:100%; border-radius:16px;">{% endif %}</div>
+    <div><h1 style="font-size:32px;">{{ product.name }}</h1><div style="font-size:28px; font-weight:700;">Rs {{ "%.2f"|format(product.sale_price or product.price) }}</div>
+    <form method="POST" action="{{ url_for('add_to_cart') }}"><input type="hidden" name="product_id" value="{{ product.id }}"><div style="margin:20px 0;"><label>Qty:</label> <input type="number" name="quantity" id="qty" value="1" min="1" style="width:80px; padding:8px;"></div><button type="submit" class="btn-black">Add to Cart</button></form>
+    <form method="POST" action="{{ url_for('buy_now') }}"><input type="hidden" name="product_id" value="{{ product.id }}"><input type="hidden" name="quantity" id="buy_qty" value="1"><button type="submit" class="btn-black" style="background:#333; margin-top:10px;">Buy Now</button></form>
+    <div style="margin-top:32px;"><h3>Description</h3><p>{{ product.description }}</p><h3>Specifications</h3>{% if product.specifications %}<div style="background:#f8f9fa; padding:16px; border-radius:8px;">{% for s in product.specifications %}<div style="display:flex; padding:8px 0; border-bottom:1px solid #eee;"><span style="width:40%; font-weight:600;">{{ s.label }}</span><span>{{ s.value }}</span></div>{% endfor %}</div>{% endif %}</div></div>
+</div>
+{% if related %}<div style="margin-top:60px;"><h2 class="section-title">Related Products</h2><div class="product-grid">{% for p in related %}<div class="product-card"><a href="{{ url_for('product_detail', product_id=p.id) }}"><div class="product-image-wrapper"><img src="{{ p.photos[0] if p.photos else '' }}" class="product-image"></div></a><div class="product-info"><h3 class="product-title">{{ p.name }}</h3><div class="product-price">Rs {{ p.price }}</div><form method="POST" action="{{ url_for('add_to_cart') }}"><input type="hidden" name="product_id" value="{{ p.id }}"><input type="hidden" name="quantity" value="1"><button type="submit" class="add-to-cart-btn">Add to Cart</button></form></div></div>{% endfor %}</div></div>{% endif %}
+<script>document.getElementById('qty').addEventListener('change',function(){document.getElementById('buy_qty').value=this.value;});</script>
+{% endblock %}

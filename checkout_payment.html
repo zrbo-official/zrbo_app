@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}Checkout - Payment{% endblock %}
+{% block content %}
+
+<style>
+    .payment-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+    .payment-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+    }
+    .payment-methods {
+        background: #f8f9fa;
+        border-radius: 16px;
+        padding: 24px;
+    }
+    .method-option {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px;
+        border: 1px solid #ddd;
+        border-radius: 12px;
+        background: #fff;
+        margin-bottom: 12px;
+    }
+    .order-total-card {
+        background: #fff;
+        border-radius: 16px;
+        padding: 24px;
+        border: 1px solid #eaeef2;
+    }
+    .total-amount {
+        font-size: 36px;
+        font-weight: 700;
+        margin: 20px 0;
+    }
+    @media (max-width: 768px) {
+        .payment-container { padding: 16px; }
+        .payment-grid { grid-template-columns: 1fr; gap: 24px; }
+        .total-amount { font-size: 28px; }
+    }
+</style>
+
+<div class="payment-container">
+    <h1 class="section-title">Select Payment Method</h1>
+    
+    <div class="payment-grid">
+        <div>
+            <div class="payment-methods">
+                <!-- FIXED: action="/place-order" -->
+                <form method="POST" action="/place-order">
+                    <div class="method-option">
+                        <input type="radio" name="payment_method" value="COD" checked required> 💵 Cash on Delivery (COD)
+                    </div>
+                    <button type="submit" class="btn-black" style="width: 100%; margin-top: 24px; padding: 16px;">
+                        Place Order →
+                    </button>
+                </form>
+            </div>
+        </div>
+        
+        <div>
+            <div class="order-total-card">
+                <h3>💰 Order Total</h3>
+                <div class="total-amount">Rs {{ "%.2f"|format(order.total) }}</div>
+                <p style="color: #666;">Pay when you receive the product.</p>
+                <div style="margin-top: 20px; padding-top: 16px; border-top: 1px solid #eee;">
+                    <p style="font-size: 12px; color: #999;">✅ No advance payment required</p>
+                    <p style="font-size: 12px; color: #999;">✅ Cash on delivery available</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

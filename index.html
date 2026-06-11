@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+{% if categories %}
+<h1 class="section-title">Shop by Category</h1>
+<div class="product-grid">
+    {% for category in categories %}
+    <a href="{{ url_for('category_products', category_id=category.id) }}" class="product-card">
+        <div class="product-image-wrapper">
+            {% if category.banner_image %}
+                <img src="{{ category.banner_image }}" class="product-image">
+            {% else %}
+                <div style="width:100%; height:100%; background:#f0f0f0; display:flex; align-items:center; justify-content:center; font-size:48px;">📦</div>
+            {% endif %}
+        </div>
+        <div class="product-info"><h3 class="product-title" style="text-align:center;">{{ category.name }}</h3></div>
+    </a>
+    {% endfor %}
+</div>
+{% else %}
+<div class="welcome-text"><h2>Welcome to Zrbo</h2><p>No categories yet.</p><a href="/admin/login" class="btn-black">Admin Login</a></div>
+{% endif %}
+{% endblock %}

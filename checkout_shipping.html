@@ -1,0 +1,182 @@
+{% extends "base.html" %}
+{% block title %}Checkout - Shipping & Review{% endblock %}
+{% block content %}
+
+<style>
+    .shipping-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+    .shipping-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+    }
+    .customer-card, .products-card, .cost-card {
+        background: #fff;
+        border-radius: 16px;
+        padding: 24px;
+        border: 1px solid #eaeef2;
+        margin-bottom: 24px;
+    }
+    .customer-card {
+        background: #f8f9fa;
+    }
+    .edit-link {
+        color: #000;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 500;
+    }
+    .cart-item-mobile {
+        display: flex;
+        gap: 16px;
+        padding: 16px 0;
+        border-bottom: 1px solid #eee;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+    .cart-item-img {
+        width: 70px;
+        height: 70px;
+        object-fit: cover;
+        border-radius: 10px;
+    }
+    .quantity-input {
+        width: 65px;
+        padding: 8px;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+    }
+    .btn-update {
+        background: #000;
+        color: #fff;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        margin-top: 16px;
+    }
+    .cost-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 12px 0;
+        border-bottom: 1px solid #eee;
+    }
+    .total-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 16px 0;
+        border-top: 2px solid #000;
+        font-size: 20px;
+        font-weight: 700;
+        margin-top: 12px;
+    }
+    .action-buttons {
+        display: flex;
+        gap: 16px;
+        margin-top: 24px;
+        flex-wrap: wrap;
+    }
+    .btn-outline-custom {
+        background: transparent;
+        border: 1.5px solid #000;
+        color: #000;
+        padding: 12px 24px;
+        border-radius: 8px;
+        text-decoration: none;
+        text-align: center;
+        flex: 1;
+    }
+    .btn-black-custom {
+        background: #000;
+        color: #fff;
+        padding: 12px 24px;
+        border-radius: 8px;
+        text-decoration: none;
+        text-align: center;
+        flex: 1;
+    }
+    @media (max-width: 768px) {
+        .shipping-container { padding: 16px; }
+        .shipping-grid { grid-template-columns: 1fr; gap: 20px; }
+        .customer-card, .products-card, .cost-card { padding: 16px; }
+        .action-buttons { flex-direction: column; }
+        .btn-outline-custom, .btn-black-custom { width: 100%; }
+    }
+</style>
+
+<div class="shipping-container">
+    <h1 class="section-title">Review Your Order</h1>
+    
+    {% if not customer or not order %}
+    <div style="text-align: center; padding: 40px;">
+        <p>No order found. Please go back to checkout.</p>
+        <a href="{{ url_for('checkout') }}" class="btn-black-custom">Go to Checkout</a>
+    </div>
+    {% else %}
+    
+    <div class="shipping-grid">
+        <div>
+            <div class="customer-card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap;">
+                    <h3 style="margin: 0;">👤 Customer Details</h3>
+                    <a href="{{ url_for('checkout') }}" class="edit-link">✏️ Edit</a>
+                </div>
+                <p><strong>{{ customer.name }}</strong></p>
+                <p>{{ customer.address }}</p>
+                <p>{{ customer.city }}, {{ customer.province }}</p>
+                <p>📞 {{ customer.phone }}</p>
+            </div>
+            
+            <div class="products-card">
+                <h3 style="margin-bottom: 16px;">📦 Products</h3>
+                <form method="POST" action="{{ url_for('update_shipping') }}">
+                    {% for item in order['items'] %}
+                    <div class="cart-item-mobile">
+                        {% if item.image %}
+                        <img src="{{ item.image }}" class="cart-item-img">
+                        {% endif %}
+                        <div style="flex: 1;">
+                            <strong>{{ item.product_name }}</strong><br>
+                            Rs {{ "%.2f"|format(item.price) }} each
+                        </div>
+                        <div>
+                            <input type="number" name="qty_{{ item.product_id }}" value="{{ item.quantity }}" min="1" class="quantity-input">
+                        </div>
+                        <div>
+                            <strong>Rs {{ "%.2f"|format(item.total) }}</strong>
+                        </div>
+                    </div>
+                    {% endfor %}
+                    <button type="submit" class="btn-update">⟳ Update Quantities</button>
+                </form>
+            </div>
+        </div>
+        
+        <div>
+            <div class="cost-card">
+                <h3 style="margin-bottom: 16px;">💰 Cost Summary</h3>
+                <div class="cost-row">
+                    <span>Subtotal</span>
+                    <span>Rs {{ "%.2f"|format(order.subtotal) }}</span>
+                </div>
+                <div class="cost-row">
+                    <span>Shipping</span>
+                    <span>Rs {{ "%.2f"|format(order.shipping) }}</span>
+                </div>
+                <div class="total-row">
+                    <span>Total</span>
+                    <span>Rs {{ "%.2f"|format(order.total) }}</span>
+                </div>
+                <div class="action-buttons">
+                    <a href="{{ url_for('checkout') }}" class="btn-outline-custom">← Edit Details</a>
+                    <a href="{{ url_for('checkout_payment') }}" class="btn-black-custom">Proceed to Payment →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends "admin/base_admin.html" %}
+{% block admin_content %}
+<h1>Add Product</h1>
+<form method="POST" enctype="multipart/form-data" class="card">
+    <div style="max-width:700px; display:grid; gap:16px;">
+        <input type="text" name="name" placeholder="Product Name" required style="padding:12px; border:1px solid #ddd; border-radius:8px;">
+        <select name="category_id" required style="padding:12px; border:1px solid #ddd; border-radius:8px;">
+            <option value="">Select Category</option>
+            {% for c in categories %}<option value="{{ c.id }}">{{ c.name }}</option>{% endfor %}
+        </select>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+            <input type="number" step="0.01" name="price" placeholder="Price (Rs)" required style="padding:12px; border:1px solid #ddd; border-radius:8px;">
+            <input type="number" step="0.01" name="sale_price" placeholder="Sale Price (Rs)" style="padding:12px; border:1px solid #ddd; border-radius:8px;">
+        </div>
+        <input type="number" step="0.01" name="shipping_rate" placeholder="Shipping Rate (Rs)" style="padding:12px; border:1px solid #ddd; border-radius:8px;">
+        <select name="stock_status" style="padding:12px; border:1px solid #ddd; border-radius:8px;">
+            <option>In Stock</option><option>Sold Out</option>
+        </select>
+        <div><label>Product Photos:</label><input type="file" name="product_photos" multiple accept="image/*" style="margin-top:5px;"></div>
+        <div><label>Product Video:</label><input type="file" name="product_video" accept="video/*" style="margin-top:5px;"></div>
+        <textarea name="description" placeholder="Description" rows="5" style="padding:12px; border:1px solid #ddd; border-radius:8px;"></textarea>
+        
+        <div>
+            <h3>Specifications</h3>
+            <div id="specs" style="display:flex; flex-direction:column; gap:10px;">
+                <div style="display:flex; gap:12px;">
+                    <input type="text" name="spec_label[]" placeholder="Label" style="flex:1; padding:10px; border:1px solid #ddd; border-radius:6px;">
+                    <input type="text" name="spec_value[]" placeholder="Value" style="flex:2; padding:10px; border:1px solid #ddd; border-radius:6px;">
+                    <button type="button" onclick="this.parentElement.remove()" style="background:#ff4444; color:white; border:none; padding:8px 12px; border-radius:6px;">✕</button>
+                </div>
+            </div>
+            <button type="button" onclick="addSpec()" style="margin-top:12px; background:#000; color:#fff; border:none; padding:8px 20px; border-radius:6px;">+ Add Specification</button>
+        </div>
+        
+        <button type="submit" class="btn">Add Product</button>
+    </div>
+</form>
+<script>
+function addSpec() {
+    var container = document.getElementById('specs');
+    var div = document.createElement('div');
+    div.style.display = 'flex';
+    div.style.gap = '12px';
+    div.innerHTML = '<input type="text" name="spec_label[]" placeholder="Label" style="flex:1; padding:10px; border:1px solid #ddd; border-radius:6px;">' +
+                    '<input type="text" name="spec_value[]" placeholder="Value" style="flex:2; padding:10px; border:1px solid #ddd; border-radius:6px;">' +
+                    '<button type="button" onclick="this.parentElement.remove()" style="background:#ff4444; color:white; border:none; padding:8px 12px; border-radius:6px;">✕</button>';
+    container.appendChild(div);
+}
+</script>
+{% endblock %}

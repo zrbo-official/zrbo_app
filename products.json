@@ -1,0 +1,30 @@
+[
+  {
+    "id": "815949a7",
+    "name": "Air Coolers",
+    "category_id": "a43f51e8",
+    "price": 20000.0,
+    "sale_price": 15000.0,
+    "shipping_rate": 1500.0,
+    "photos": [
+      "/static/uploads/products/9a25dcbf2b33423daefc31499bb14b7d_Add_to_cart.PNG"
+    ],
+    "video": "",
+    "description": "Air coolers",
+    "highlights": [
+      "Air cooler"
+    ],
+    "stock_status": "In Stock",
+    "created_at": "2026-06-11T00:26:47.451344",
+    "specifications": [
+      {
+        "label": "Brand",
+        "value": "zrbo"
+      },
+      {
+        "label": "Motor",
+        "value": "copper"
+      }
+    ]
+  }
+]

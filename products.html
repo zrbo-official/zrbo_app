@@ -1,0 +1,5 @@
+{% extends "admin/base_admin.html" %}
+{% block admin_content %}
+<div style="display:flex; justify-content:space-between; margin-bottom:24px;"><h1>Products</h1><a href="{{ url_for('admin_add_product') }}" class="btn">+ Add</a></div>
+<div class="card"><table class="table"><thead><tr><th>Image</th><th>Name</th><th>Price</th><th>Stock</th><th>Actions</th></tr></thead><tbody>{% for p in products %}<tr><td>{% if p.photos %}<img src="{{ p.photos[0] }}" width="50">{% else %}📷{% endif %}</td><td>{{ p.name }}</td><td>Rs {{ p.price }}</td><td>{{ p.stock_status }}</td><td><a href="{{ url_for('admin_edit_product', product_id=p.id) }}">Edit</a> | <a href="{{ url_for('admin_delete_product', product_id=p.id) }}" onclick="return confirm('Delete?')" style="color:red;">Delete</a></td></tr>{% else %}<td><td colspan="5">No products</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

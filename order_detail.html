@@ -1,0 +1,17 @@
+{% extends "admin/base_admin.html" %}
+{% block admin_content %}
+<div class="card">
+    <h2>Order #{{ order.id }}</h2>
+    <p><strong>Date:</strong> {{ order.created_at[:19] if order.created_at else 'N/A' }}</p>
+    <hr>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px;">
+        <div><h3>Customer</h3><p><strong>{{ order.customer.name }}</strong><br>{{ order.customer.address }}<br>{{ order.customer.city }}, {{ order.customer.province }}<br>📞 {{ order.customer.phone }}</p></div>
+        <div><h3>Payment</h3><p><strong>Method:</strong> {{ order.payment_method }}<br><strong>Status:</strong> {{ order.payment_status }}</p>
+        <form method="POST" action="{{ url_for('update_payment_status') }}"><input type="hidden" name="order_id" value="{{ order.id }}"><select name="status"><option {% if order.payment_status=='Paid' %}selected{% endif %}>Paid</option><option {% if order.payment_status=='Unpaid' %}selected{% endif %}>Unpaid</option></select><button type="submit" class="btn btn-sm">Update</button></form></div>
+    </div>
+    <h3>Products</h3>
+    <table class="table"><thead><tr><th>Product</th><th>Price</th><th>Qty</th><th>Total</th></tr></thead><tbody>{% for item in order['items'] %}<tr><td>{{ item.product_name }}</td><td>Rs {{ item.price }}</td><td>{{ item.quantity }}</td><td>Rs {{ item.total }}</td></tr>{% endfor %}</tbody></table>
+    <div style="text-align:right; margin-top:20px;"><h3>Total: Rs {{ order.total }}</h3></div>
+</div>
+<a href="{{ url_for('admin_dashboard') }}" class="btn">← Back</a>
+{% endblock %}

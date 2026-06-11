@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="section-title">Search: "{{ query }}"</h1>
+{% if products %}<div class="product-grid">{% for p in products %}<div class="product-card"><a href="{{ url_for('product_detail', product_id=p.id) }}"><div class="product-image-wrapper"><img src="{{ p.photos[0] if p.photos else '' }}" class="product-image"></div></a><div class="product-info"><h3 class="product-title">{{ p.name }}</h3><div class="product-price">Rs {{ p.price }}</div><form method="POST" action="{{ url_for('add_to_cart') }}"><input type="hidden" name="product_id" value="{{ p.id }}"><input type="hidden" name="quantity" value="1"><button type="submit" class="add-to-cart-btn">Add to Cart</button></form></div></div>{% endfor %}</div>{% else %}<div class="welcome-text"><p>No products found</p></div>{% endif %}
+{% endblock %}

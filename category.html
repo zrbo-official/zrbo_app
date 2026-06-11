@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="section-title">{{ category.name if category else 'Products' }}</h1>
+<div class="product-grid">
+    {% for product in products %}
+    <div class="product-card">
+        <a href="{{ url_for('product_detail', product_id=product.id) }}"><div class="product-image-wrapper"><img src="{{ product.photos[0] if product.photos else '' }}" class="product-image"></div></a>
+        <div class="product-info"><a href="{{ url_for('product_detail', product_id=product.id) }}" style="text-decoration:none;"><h3 class="product-title">{{ product.name }}</h3></a><div class="product-price">Rs {{ "%.2f"|format(product.sale_price or product.price) }}</div>
+        <form method="POST" action="{{ url_for('add_to_cart') }}"><input type="hidden" name="product_id" value="{{ product.id }}"><input type="hidden" name="quantity" value="1"><button type="submit" class="add-to-cart-btn">Add to Cart</button></form></div>
+    </div>
+    {% else %}<p>No products in this category.</p>{% endfor %}
+</div>
+{% endblock %}

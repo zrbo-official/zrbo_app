@@ -1,0 +1,60 @@
+{% extends "admin/base_admin.html" %}
+{% block admin_content %}
+<h1 style="margin-bottom:24px;">Settings</h1>
+<form method="POST" enctype="multipart/form-data" class="card">
+    <div style="max-width:700px; display:grid; gap:20px;">
+        <div>
+            <label style="font-weight:600;">Brand Logo:</label>
+            <input type="file" name="brand_logo" accept="image/*">
+            {% if settings.brand_logo %}
+                <div style="margin-top:8px;"><img src="{{ settings.brand_logo }}" width="100" style="border-radius:8px;"></div>
+            {% endif %}
+        </div>
+        
+        <div>
+            <label style="font-weight:600;">Footer Text:</label>
+            <input type="text" name="footer_text" value="{{ settings.footer_text }}" style="width:100%; padding:10px; border:1px solid #ddd; border-radius:8px;">
+        </div>
+        
+        <div>
+            <label style="font-weight:600;">Address:</label>
+            <input type="text" name="address" value="{{ settings.address }}" style="width:100%; padding:10px; border:1px solid #ddd; border-radius:8px;">
+        </div>
+        
+        <div>
+            <label style="font-weight:600;">Phone:</label>
+            <input type="text" name="phone" value="{{ settings.phone }}" style="width:100%; padding:10px; border:1px solid #ddd; border-radius:8px;">
+        </div>
+        
+        <div>
+            <label style="font-weight:600;">Email:</label>
+            <input type="email" name="email" value="{{ settings.email }}" style="width:100%; padding:10px; border:1px solid #ddd; border-radius:8px;">
+        </div>
+        
+        <div>
+            <label style="font-weight:600;">WhatsApp Number (with country code, e.g., 923001234567):</label>
+            <input type="text" name="whatsapp_number" value="{{ settings.whatsapp_number }}" style="width:100%; padding:10px; border:1px solid #ddd; border-radius:8px;">
+            <small style="color:#666;">This number will be used for the floating WhatsApp button.</small>
+        </div>
+        
+        <h3 style="margin-top:20px; border-top:1px solid #eee; padding-top:20px;">Policy Pages</h3>
+        
+        <div>
+            <label style="font-weight:600;">Privacy Policy:</label>
+            <textarea name="privacy_policy" rows="5" style="width:100%; padding:10px; border:1px solid #ddd; border-radius:8px;">{{ settings.privacy_policy }}</textarea>
+        </div>
+        
+        <div>
+            <label style="font-weight:600;">Terms & Conditions:</label>
+            <textarea name="terms_conditions" rows="5" style="width:100%; padding:10px; border:1px solid #ddd; border-radius:8px;">{{ settings.terms_conditions }}</textarea>
+        </div>
+        
+        <div>
+            <label style="font-weight:600;">Return Policy:</label>
+            <textarea name="return_policy" rows="5" style="width:100%; padding:10px; border:1px solid #ddd; border-radius:8px;">{{ settings.return_policy }}</textarea>
+        </div>
+        
+        <button type="submit" class="btn" style="margin-top:20px;">Save Settings</button>
+    </div>
+</form>
+{% endblock %}
